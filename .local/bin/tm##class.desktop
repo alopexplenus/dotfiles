@@ -23,17 +23,7 @@ init_notes(){
 }
 
 init_herdr(){
-    local herdr_command="herdr"
-
-    # Remote mode relies on a Host devbox entry in the SSH config.
-    # ssh -G evaluates the config without opening a connection.
-    if ssh -G -v devbox 2>&1 >/dev/null | grep -q 'Applying options for devbox'; then
-        herdr_command="herdr --remote devbox"
-    fi
-
-    # Retry every 5s while herdr exits non-zero (failure / lost connection).
-    # A clean exit (quit) or Ctrl-C during the wait falls through to zsh.
-    tmux neww  -k -n HERDR -t $1: "(until $herdr_command; do echo 'herdr exited, reconnecting in 5s (Ctrl-C to stop)...'; sleep 5; done); /usr/bin/zsh"
+    tmux neww  -k -n HERDR -t $1: "herdr-wrapper"
 }
 
 init_session(){

@@ -1,0 +1,20 @@
+#!/usr/bin/zsh
+
+# Run herdr (remote via devbox if configured in ssh config), retrying every 5s
+# while it exits non-zero (failure / lost connection).
+# A clean exit (quit) or Ctrl-C during the wait falls through to zsh.
+
+herdr_command=(herdr)
+
+# Remote mode relies on a Host devbox entry in the SSH config.
+# ssh -G evaluates the config without opening a connection.
+if ssh -G -v devbox 2>&1 >/dev/null | grep -q 'Applying options for devbox'; then
+    herdr_command=(herdr --remote devbox)
+fi
+
+until "${herdr_command[@]}"; do
+    echo 'herdr exited, reconnecting in 5s (Ctrl-C to stop)...'
+    sleep 5
+done
+
+exec /usr/bin/zsh
