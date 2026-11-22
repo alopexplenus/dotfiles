@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "allowWrite": [
+        "/tmp"
+      ],
+      "denyRead": [
+        "~/"
+      ],
+      "allowRead": [
+        "~/projects",
+        "~/.gitconfig",
+        "~/.config/git",
+        "~/.local",
+        "~/.npm-global",
+        "~/.npm",
+        "~/.opencode",
+        "~/.cache"
+      ]
+    }
+  }
+}
