@@ -1,0 +1,5 @@
+#!/bin/sh
+# Toggle a full-screen Kitty terminal. Bind this to a hotkey (e.g. F1) in
+# XFCE Settings -> Keyboard -> Application Shortcuts.
+# Requires: kitty, tdrop (X11).
+exec tdrop -a -n kitty-dropdown -x 0 -y 0 -w 100% -h 100% -f '--class kitty-dropdown' kitty
