@@ -3,7 +3,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "skillOverrides": {
     "context7-mcp": "off",
     "anthropic-skills:built-in-browser": "off",
@@ -19,23 +19,61 @@
     "anthropic-skills:skill-creator": "off",
     "anthropic-skills:xlsx": "off"
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/nik/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "worktree": {
     "baseRef": "fresh"
   },
   "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "allowWrite": [
+        "/tmp"
+      ],
+      "denyRead": [
+        "~/"
+      ],
+      "allowRead": [
+        "~/.claude/settings.json",
+        "~/.claude/CLAUDE.md",
+        "~/.claude/projects",
+        "~/projects",
+        "~/.gitconfig",
+        "~/.config/git",
+        "~/.local",
+        "~/.npm-global",
+        "~/.npm"
+      ]
+    }
+  },
   "modelSettings": {
     "claude-sonnet-5-5": {
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     },
     "claude-haiku-5-5": {
       "effortLevel": "low"
     },
     "claude-sonnet-5": {
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     },
     "claude-opus-5-5": {
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     }
   },
   "pluginConfigs": {
@@ -55,27 +93,33 @@
   "autoContinueAtUsageLimit": false,
   "autoScrollEnabled": true,
   "crossSessionInbound": "refuse",
-  "sandbox": {
-    "enabled": true,
-    "failIfUnavailable": true,
-    "allowUnsandboxedCommands": false,
-    "filesystem": {
-      "allowWrite": [
-        "/tmp"
-      ],
-      "denyRead": [
-        "~/"
-      ],
-      "allowRead": [
-        "~/projects",
-        "~/.gitconfig",
-        "~/.config/git",
-        "~/.local",
-        "~/.npm-global",
-        "~/.npm",
-        "~/.opencode",
-        "~/.cache"
-      ]
-    }
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: private (github.com:alopexplenus/follower.git, verified via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: default branch unknown (origin/HEAD unset); no protected branches listed and rulesets not queryable here — do not assume unprotected",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (github.com:alopexplenus/follower.git) and its remote only (no additional orgs configured)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (this project — The Follower, a feed/podcast reader app)",
+      "**Trusted repo**: /home/nik/projects/follower (working directory) and its remote github.com:alopexplenus/follower.git — private, so confidential material is fine here but secrets/personal data are never cleared in by visibility alone",
+      "**Org-specific CLIs**: None configured",
+      "routine under /home/nik/projects/follower/ prefix: local dev commands (uv sync, uv run follower, uv run pytest, uv run ruff) are routine project operations"
+    ]
   }
 }
