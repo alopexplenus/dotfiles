@@ -2,13 +2,18 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
     "GH_CONFIG_DIR": "/home/nik/.config/gh-agents",
-    "GIT_CONFIG_COUNT": "3",
+    "GLAB_CONFIG_DIR": "/home/nik/.config/glab-agents",
+    "GIT_CONFIG_COUNT": "5",
     "GIT_CONFIG_KEY_0": "include.path",
     "GIT_CONFIG_VALUE_0": "/home/nik/.gitconfig.agents",
     "GIT_CONFIG_KEY_1": "url.https://github.com/.insteadOf",
     "GIT_CONFIG_VALUE_1": "git@github.com:",
     "GIT_CONFIG_KEY_2": "credential.https://github.com.helper",
-    "GIT_CONFIG_VALUE_2": "!gh auth git-credential"
+    "GIT_CONFIG_VALUE_2": "!gh auth git-credential",
+    "GIT_CONFIG_KEY_3": "url.https://gitlab.com/.insteadOf",
+    "GIT_CONFIG_VALUE_3": "git@gitlab.com:",
+    "GIT_CONFIG_KEY_4": "credential.https://gitlab.com.helper",
+    "GIT_CONFIG_VALUE_4": "!glab auth git-credential"
   },
   "permissions": {
     "defaultMode": "auto"
@@ -69,6 +74,7 @@
         "~/.ssh/id_ed25519.agents",
         "~/.ssh/known_hosts",
         "~/.config/gh-agents",
+        "~/.config/glab-agents",
         "~/.config/git",
         "~/.local",
         "~/.npm-global",
