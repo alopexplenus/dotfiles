@@ -55,6 +55,7 @@
         "~/.claude/projects",
         "~/projects",
         "~/.gitconfig",
+        "~/.gitconfig.local",
         "~/.config/git",
         "~/.local",
         "~/.npm-global",
