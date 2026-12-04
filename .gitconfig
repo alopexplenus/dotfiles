@@ -1,4 +1,8 @@
 [include]
+    # both files include name, email and signing key 
+    # claude is sandboxed and can only read ~/.gitconfig.agents
+    # for manual use, the .local file overrides the .agents file, so me and the agents have different keys
+    path = ~/.gitconfig.agents
     path = ~/.gitconfig.local
 [core]
     excludesFile = ~/.gitignore_global
