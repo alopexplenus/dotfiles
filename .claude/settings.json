@@ -57,6 +57,7 @@
         "~/.gitconfig",
         "~/.gitconfig.agents",
         "~/.ssh/id_ed25519.agents",
+        "~/.ssh/known_hosts",
         "~/.config/git",
         "~/.local",
         "~/.npm-global",
