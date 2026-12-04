@@ -1,5 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "GH_CONFIG_DIR": "/home/nik/.config/gh-agents"
+  },
   "permissions": {
     "defaultMode": "auto"
   },
@@ -58,6 +61,7 @@
         "~/.gitconfig.agents",
         "~/.ssh/id_ed25519.agents",
         "~/.ssh/known_hosts",
+        "~/.config/gh-agents",
         "~/.config/git",
         "~/.local",
         "~/.npm-global",
