@@ -1,0 +1,13 @@
+#!/bin/bash
+# Git commit-msg hook: strip "Co-authored-by:" trailers from the message before
+# the commit is created. Matches "Co-authored-by:" and "Co-authored by:" (any case).
+
+msg_file="$1"
+pattern='^co-authored[- ]by:'
+
+grep -qiE "$pattern" "$msg_file" || exit 0
+
+tmp=$(mktemp) || exit 0
+trap 'rm -f "$tmp"' EXIT
+grep -viE "$pattern" "$msg_file" | git stripspace >"$tmp"
+cat "$tmp" >"$msg_file"
