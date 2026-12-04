@@ -1,7 +1,7 @@
 [include]
-    # claude is sandboxed and can only read ~/.gitconfig.agents
-    # for human use, the .local file overrides the .agents file
-    path = ~/.gitconfig.agents
+    # identity + signing key for human use.
+    # claude sessions include ~/.gitconfig.agents instead, via GIT_CONFIG_* env
+    # vars in .claude/settings.json (it can't read this .local file anyway).
     path = ~/.gitconfig.local
 [core]
     excludesFile = ~/.gitignore_global
