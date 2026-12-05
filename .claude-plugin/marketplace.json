@@ -1,0 +1,11 @@
+{
+  "name": "alopexplenus-dotfiles",
+  "owner": { "name": "alopexplenus" },
+  "plugins": [
+    {
+      "name": "eyes-mascot",
+      "source": "./.claude/mods/eyes-mascot",
+      "description": "Replaces the Claude Code welcome mascot with two blinking grayscale block eyes"
+    }
+  ]
+}
