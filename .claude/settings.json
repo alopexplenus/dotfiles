@@ -99,6 +99,15 @@
       "autoCompactWindow": "auto"
     }
   },
+  "extraKnownMarketplaces": {
+    "alopexplenus-dotfiles": {
+      "source": { "source": "github", "repo": "alopexplenus/dotfiles" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "eyes-mascot@alopexplenus-dotfiles": true
+  },
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
       "options": {
