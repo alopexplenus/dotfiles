@@ -1,41 +1,55 @@
 import { atom, read, update } from 'claude-code'
 import type { Lid } from '../types'
-import type { EngineInterface, Register, Timer } from 'claude-code'
+import type {
+  BoxProps,
+  ElementConstructor,
+  EngineInterface,
+  Register,
+  RenderElement,
+  TextProps,
+  Timer,
+} from 'claude-code'
 
-// Port of ~/.local/bin/eyes: two 16x10 grayscale eyes, rounded corners,
-// a per-row gray fade, and a lid that sweeps down and back up to blink.
-const EYE_W = 16
-const EYE_H = 10
+// Port of ~/.local/bin/eyes, reshaped after mystuff/maxim.jpeg: two 24x8
+// grayscale eyes, domed tops that curve mostly on the outer side, flat
+// bottoms, a per-row gray fade, and a lid that sweeps down and back up to blink.
+const EYE_W = 24
+const EYE_H = 8
 const GAP = '    '
 const BLOCK = '\u259d' // upper right block
 const REST_GRAY = [
-  '#3a3a3a', '#5f5f5f', '#8a8a8a', '#a6a6a6', '#b3b3b3',
-  '#b3b3b3', '#b3b3b3', '#b3b3b3', '#b3b3b3', '#b3b3b3',
+  '#333333', '#545454', '#797979', '#929292',
+  '#9e9e9e', '#9e9e9e', '#9e9e9e', '#9e9e9e',
 ]
 const LID_CLOSED_GRAY = '#2a2a2a'
-const LIDS = [1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+// At rest the lid covers the top row, as if a blink were just starting.
+const RESTING_LID = 1
+const LIDS = [2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, RESTING_LID]
 const FRAME_MS = 30
 const PAUSE_MS = 4000
 const START_DELAY_MS = 800
 
-// Lid row L: rows 1..L drawn in the closed gray (0 = fully open).
-const lid = atom({ plugin: 'eyes-mascot', key: 'lid' } as const, 0)
+// Lid row L: rows 1..L drawn in the closed gray.
+const lid = atom({ plugin: 'eyes-mascot', key: 'lid' } as const, RESTING_LID)
 
-function masked(row: number, col: number): boolean {
-  const k = row === 1 || row === EYE_H ? 2 : row === 2 || row === EYE_H - 1 ? 1 : 0
-  return k > 0 && (col <= k || col > EYE_W - k)
+// Cells blanked from the top rows: a wide curve on each eye's outer corner,
+// a small one on the inner corner. Bottoms stay square.
+// Row widths top to bottom: 15, 19, 22, 23, 23, then 24 for the rest.
+const OUTER_STEPS = [7, 4, 2, 1, 1]
+const INNER_STEPS = [2, 1]
+
+function rowBlocks(row: number, isLeft: boolean): string {
+  const outer = OUTER_STEPS[row - 1] ?? 0
+  const inner = INNER_STEPS[row - 1] ?? 0
+  const left = isLeft ? outer : inner
+  const right = isLeft ? inner : outer
+  return ' '.repeat(left) + BLOCK.repeat(EYE_W - left - right) + ' '.repeat(right)
 }
 
-function rowBlocks(row: number): string {
-  let out = ''
-  for (let col = 1; col <= EYE_W; col++) out += masked(row, col) ? ' ' : BLOCK
-  return out
-}
-
-const ROWS = Array.from({ length: EYE_H }, (_, i) => {
-  const b = rowBlocks(i + 1)
-  return b + GAP + b
-})
+const ROWS = Array.from(
+  { length: EYE_H },
+  (_, i) => rowBlocks(i + 1, true) + GAP + rowBlocks(i + 1, false),
+)
 
 async function blink($: EngineInterface): Promise<void> {
   for (const L of LIDS) {
@@ -73,11 +87,56 @@ function stopBlinking(): void {
   blinkTimer = undefined
 }
 
+type WelcomeInfo = {
+  version: string
+  model: string
+  plan: string
+  cwd: string
+  agent: string | null
+}
+
+function drawWelcome(
+  Box: ElementConstructor<BoxProps>,
+  Text: ElementConstructor<TextProps>,
+  L: number,
+  p: WelcomeInfo,
+  marginBottom: number,
+): RenderElement {
+  const info = [
+    `Claude Code v${p.version}`,
+    p.model,
+    p.plan,
+    p.cwd,
+    p.agent ? `agent: ${p.agent}` : '',
+  ].filter(Boolean)
+
+  return (
+    <Box flexDirection="row" paddingLeft={4} marginBottom={marginBottom}>
+      <Box flexDirection="column">
+        {ROWS.map((text, i) => (
+          <Text key={`r${i}`} color={i + 1 <= L ? LID_CLOSED_GRAY : REST_GRAY[i]}>
+            {text}
+          </Text>
+        ))}
+      </Box>
+      <Box flexDirection="column" justifyContent="center" paddingLeft={3}>
+        {info.map((line, i) =>
+          i === 0 ? (
+            <Text key={`i${i}`} bold>{line}</Text>
+          ) : (
+            <Text key={`i${i}`} dimColor>{line}</Text>
+          ),
+        )}
+      </Box>
+    </Box>
+  )
+}
+
 export const register: Register = on => {
   // Fires once per process (and on each hot reload), not on /clear.
   on('session.start', async ($, e, next) => {
     const result = await next(e)
-    await update($, lid, () => 0)
+    await update($, lid, () => RESTING_LID)
     startBlinking($)
     return result
   })
@@ -86,7 +145,7 @@ export const register: Register = on => {
   on('session.end', async ($, e, next) => {
     const result = await next(e)
     if (e.reason === 'clear') {
-      await update($, lid, () => 0)
+      await update($, lid, () => RESTING_LID)
       startBlinking($)
     }
     return result
@@ -96,41 +155,20 @@ export const register: Register = on => {
   on('prompt.submit', ($, e, next) => {
     if (!e.command) {
       stopBlinking()
-      void update($, lid, () => 0).catch(() => undefined)
+      void update($, lid, () => RESTING_LID).catch(() => undefined)
     }
     return next(e)
   })
 
-  on('ui.render', { component: 'Welcome' }, async ($, e, next) => {
+  on('ui.render', { component: 'Welcome' }, async ($, e) => {
     const { Box, Text } = $.ui.resolve(e)
-    const L = e.props.isLive ? await read($, lid) : 0
-    const info = [
-      `Claude Code v${e.props.version}`,
-      e.props.model,
-      e.props.plan,
-      e.props.cwd,
-      e.props.agent ? `agent: ${e.props.agent}` : '',
-    ].filter(Boolean)
-
-    return (
-      <Box flexDirection="row" paddingLeft={4} marginY={1}>
-        <Box flexDirection="column">
-          {ROWS.map((text, i) => (
-            <Text key={`r${i}`} color={i + 1 <= L ? LID_CLOSED_GRAY : REST_GRAY[i]}>
-              {text}
-            </Text>
-          ))}
-        </Box>
-        <Box flexDirection="column" justifyContent="center" paddingLeft={3}>
-          {info.map((line, i) =>
-            i === 0 ? (
-              <Text key={`i${i}`} bold>{line}</Text>
-            ) : (
-              <Text key={`i${i}`} dimColor>{line}</Text>
-            ),
-          )}
-        </Box>
-      </Box>
-    )
+    const L = e.props.isLive ? await read($, lid) : RESTING_LID
+    // Pull the transcript up into the blank line the engine leaves below the logo.
+    return drawWelcome(Box, Text, L, e.props, -1)
+  }).catch(async ($, e) => {
+    // Where a negative margin is refused: the same drawing without it.
+    const { Box, Text } = $.ui.resolve(e)
+    const L = e.props.isLive ? await read($, lid) : RESTING_LID
+    return drawWelcome(Box, Text, L, e.props, 0)
   })
 }
