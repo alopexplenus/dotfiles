@@ -19,9 +19,8 @@ Shell (`.zshrc`, `.bashrc`, `.profile`), tmux (`.tmux.conf*`), Vim/IdeaVim
 (`.vimrc`, `.ideavimrc`), git (`.gitconfig`, `.gitignore_global`), `.config/`,
 plus a handful of helper scripts.
 
-Claude Code: `.claude/settings.json`, plus the `eyes-mascot` mod in
-`.claude/mods/eyes-mascot` (the `eyes` script's blinking eyes as the welcome
-mascot), published through the marketplace in `.claude-plugin/marketplace.json`.
+Claude Code: `.claude/settings.json`, which enables the `eyes-mascot` welcome
+mascot plugin from [claude-eyes](https://github.com/alopexplenus/claude-eyes).
 
 ## Usage
 

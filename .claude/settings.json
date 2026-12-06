@@ -100,13 +100,13 @@
     }
   },
   "extraKnownMarketplaces": {
-    "alopexplenus-dotfiles": {
-      "source": { "source": "github", "repo": "alopexplenus/dotfiles" },
+    "eyes-mascot": {
+      "source": { "source": "github", "repo": "alopexplenus/claude-eyes" },
       "autoUpdate": true
     }
   },
   "enabledPlugins": {
-    "eyes-mascot@alopexplenus-dotfiles": true
+    "eyes-mascot@eyes-mascot": true
   },
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {

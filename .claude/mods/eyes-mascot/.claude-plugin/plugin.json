@@ -1,1 +1,0 @@
-{ "name": "eyes-mascot", "version": "0.1.0", "description": "Replaces the welcome mascot with two blinking grayscale block eyes", "types": "./types/index.d.ts" }
