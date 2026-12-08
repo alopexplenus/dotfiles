@@ -2,7 +2,12 @@
 # Toggle an always-full-screen Kitty drop-down terminal.
 # Bind this script to a hotkey (e.g. F1) in XFCE Settings -> Keyboard ->
 # Application Shortcuts.
-# Requires: kitty, tdrop (X11).
-# -w/-h 100% stays as a fallback: tdrop resets geometry on every show, so the
-# window still fills the work area if the WM drops the full-screen state.
-exec tdrop -a -n kitty-dropdown -x 0 -y 0 -w 100% -h 100% -f '--class kitty-dropdown --start-as=fullscreen' kitty
+# Requires: kitty, tdrop, xdotool (X11).
+# xfwm4 drops the full-screen state when tdrop hides the window, so on every
+# show the window came back as a normal window pushed down by the XFCE panel.
+# The post-map hook (-P) puts it back into full screen each time it is shown;
+# tdrop evals it with $wid set to the kitty window. No -x/-y/-w/-h: the
+# full-screen state sets the geometry, tdrop shouldn't move or resize it.
+exec tdrop -a -n kitty-dropdown \
+    -P 'xdotool windowstate --add FULLSCREEN "$wid"' \
+    -f '--class kitty-dropdown --start-as=fullscreen' kitty
