@@ -1,5 +1,5 @@
 #!/bin/sh
-# Toggle a full-screen Kitty terminal; F11 inside kitty toggles full screen.
+# Toggle an always-full-screen Kitty drop-down terminal.
 # Bind this script to a hotkey (e.g. F1) in XFCE Settings -> Keyboard ->
 # Application Shortcuts.
 # Requires: kitty, tdrop (X11).
