@@ -1,7 +1,7 @@
 tilda_config_version="2.0.0"
 command=""
 font="Monospace 11"
-key="F1"
+key="<Shift><Super>F1"
 addtab_key="<Shift><Control>t"
 fullscreen_key="F11"
 toggle_transparency_key="F10"

@@ -38,8 +38,8 @@ yadm will lay the files down in your home directory. Review before applying.
 Common files are tracked at their normal paths. Desktop-only files use yadm's
 `##class.desktop` alternate suffix and are materialized only for the `desktop`
 class. The current desktop-only files are the tmux pair, Kitty configuration and
-`kitty-dropdown` toggle script, Tilda configuration and autostart (`tilda.desktop##class.desktop,extension` avoids systemd treating
-the alternate source as a second autostart entry), monitor movement, the `tm`
+`kitty-dropdown` toggle script (bound to F1), Tilda configuration (no longer
+autostarted; its hotkey is moved off F1 to Shift+Super+F1), monitor movement, the `tm`
 and `wk` workstation helpers, and
 voice dictation configuration and tooling. `eyes` and `gdo` remain common.
 
