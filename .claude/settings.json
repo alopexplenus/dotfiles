@@ -53,12 +53,20 @@
   },
   "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "eyes-mascot@eyes-mascot": true
+  },
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
     "network": {
-      "allowedDomains": ["github.com", "api.github.com", "gitlab.com"]
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "gitlab.com"
+      ]
     },
     "filesystem": {
       "allowWrite": [
@@ -149,8 +157,5 @@
       "**Org-specific CLIs**: None configured",
       "routine under /home/nik/projects/follower/ prefix: local dev commands (uv sync, uv run follower, uv run pytest, uv run ruff) are routine project operations"
     ]
-  },
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
   }
 }
