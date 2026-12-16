@@ -83,7 +83,12 @@
         "~/.npm-global",
         "~/.npm"
       ]
-    }
+    },
+    "excludedCommands": [
+      "git branch -u *",
+      "git branch -m *",
+      "git push -u *"
+    ]
   },
   "modelSettings": {
     "claude-sonnet-5-5": {
