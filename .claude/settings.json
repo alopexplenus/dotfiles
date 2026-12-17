@@ -81,6 +81,7 @@
         "~/.claude/projects",
         "~/projects",
         "~/.gitconfig",
+        "~/.gitignore_global",
         "~/.gitconfig.agents",
         "~/.ssh/id_ed25519.agents",
         "~/.ssh/known_hosts",
