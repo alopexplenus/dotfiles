@@ -1,6 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git", "opencode-notify"],
+  "plugin": [
+    "superpowers@git+https://github.com/obra/superpowers.git#522986dabe61efd8bee711a6ffe30df679cf6195",
+    "opencode-notify@0.3.1"
+  ],
   "instructions": [
     "~/.config/opencode/instructions/common.md",
     "~/.config/opencode/instructions/corp.md"
