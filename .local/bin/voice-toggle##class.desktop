@@ -26,8 +26,8 @@ if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
   TEXT="$(tr '\n' ' ' < "$STATE/rec.txt" | sed 's/^ *//; s/ *$//')"
   rm -f "$WAV" "$STATE/rec.txt"   # transcript captured; drop temp audio/text (kept on failure for debugging)
   [ -z "$TEXT" ] && { notify "No speech detected"; exit 0; }
-  xdotool type --clearmodifiers -- "$TEXT"   # types at cursor
-  xdotool key --clearmodifiers Return        # presses Enter
+  # types at cursor; no Enter, so dictated text never runs on its own in a terminal
+  xdotool type --clearmodifiers -- "$TEXT"
   notify "Inserted"
   exit 0
 fi

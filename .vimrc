@@ -1,7 +1,9 @@
 set nocompatible              " be iMproved, required
 set shell=/bin/bash
-
-set exrc  " read .vimrc in the start directory of vim "
+" no 'exrc': a .vimrc/.exrc in a cloned repo would run on startup, and
+" 'secure' doesn't help because cloned files are owned by me.
+" For per-project settings use an autocmd on the path instead, e.g.
+" au BufRead,BufNewFile ~/projects/foo/* setlocal shiftwidth=2
 
 "
 " FOR THIS TO WORK INSTALL VUNDLE FIRST !!!!!!!
@@ -103,7 +105,7 @@ nmap :цй :wq
 nmap :цф :wa
 nmap :Цй :wq
 nmap :Цф :wa
-nmap :ЦЙ :wa
+nmap :ЦФ :wa
 nmap :ЦЙ :wq
 nmap :цйф :wqa
 nmap :Цйф :wqa
@@ -238,7 +240,6 @@ if has("autocmd")
 endif
 
 let g:vimwiki_url_maxsave=0
-let g:vimwiki_folding='expr'
 let g:vimwiki_folding='expr'
 let g:vimwiki_list = [{'path':'$HOME/notes', 'syntax':'markdown', 'ext':'.md'}]
 let g:vimwiki_listsyms = ' .o~x'
