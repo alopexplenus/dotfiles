@@ -3,6 +3,8 @@
     # claude sessions include ~/.gitconfig.agents instead, via GIT_CONFIG_* env
     # vars in .claude/settings.json (it can't read this .local file anyway).
     path = ~/.gitconfig.local
+    # tracked settings that should apply to humans only (agents can't read it).
+    path = ~/.gitconfig.human
 [core]
     excludesFile = ~/.gitignore_global
     pager = delta
@@ -25,8 +27,6 @@
     defaultBranch = main
 [commit]
 	gpgsign = true
-[push]
-    autoSetupRemote = true
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential

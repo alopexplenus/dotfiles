@@ -1,0 +1,9 @@
+# Git settings for human use only, included from ~/.gitconfig.
+# Claude sessions can't read this file (the sandbox hides it), so git skips
+# the include there. Put settings here that should not apply to agents.
+
+[push]
+    # Agents can't write .git/config inside the sandbox, so recording the
+    # upstream fails for them; they get push.default=current via
+    # .claude/settings.json instead.
+    autoSetupRemote = true
