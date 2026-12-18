@@ -15,14 +15,15 @@ dotfiles framework.
 
 ## What's in here
 
-Shell (`.zshrc`, `.bashrc`, `.profile`), tmux (`.tmux.conf*`), Vim/IdeaVim
-(`.vimrc`, `.ideavimrc`), git (`.gitconfig`, `.gitignore_global`), `.config/`,
-plus a handful of helper scripts.
+Shell (fish in `.config/fish/`, plus `.zshrc`/`.zprofile`), tmux
+(`.tmux.conf*`), Vim/Neovim/IdeaVim (`.vimrc`, `.config/nvim/`, `.ideavimrc`),
+git (`.gitconfig`, `.gitignore_global`, `.config/git/hooks/`), Claude Code and
+opencode settings, the rest of `.config/`, plus a handful of helper scripts.
 
 ## Usage
 
 This repo is managed with **yadm**, which tracks dotfiles directly in `$HOME`
-(no symlinks — see [AGENTS.md](AGENTS.md)).
+(no symlinks).
 
 To use it on a fresh machine:
 
@@ -63,8 +64,6 @@ previous class may need to be removed separately.
 
 If you just want to browse or borrow a single file, clone it as a normal repo:
 
-git clone git@github.com:alopexplenus/dotfiles.git
 ```sh
-```
-
+git clone git@github.com:alopexplenus/dotfiles.git
 ```

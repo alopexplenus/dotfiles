@@ -25,7 +25,7 @@
   },
   "model": "opus",
   "skillOverrides": {
-    "context7-mcp": "off",
+    "context7:context7-mcp": "off",
     "anthropic-skills:built-in-browser": "off",
     "anthropic-skills:computer-use": "off",
     "anthropic-skills:deep-research": "off",
@@ -113,9 +113,6 @@
     },
     "claude-haiku-5-5": {
       "effortLevel": "low"
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": "auto"
     },
     "claude-opus-5-5": {
       "autoCompactWindow": "auto"

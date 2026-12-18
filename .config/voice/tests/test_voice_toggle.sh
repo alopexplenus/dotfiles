@@ -33,6 +33,8 @@ mkdir -p "$WORK/models"; : > "$WORK/models/ggml-small.en.bin"
 export WHISPER_MODELS_DIR="$WORK/models"
 
 TOGGLE="$DOT/.local/bin/voice-toggle"
+# In the repo (or before `yadm alt`), only the yadm alternate file exists.
+[ -e "$TOGGLE" ] || TOGGLE="$DOT/.local/bin/voice-toggle##class.desktop"
 fail=0
 # First press: start recording -> pidfile exists
 "$TOGGLE"
