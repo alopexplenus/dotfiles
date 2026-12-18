@@ -1,10 +1,21 @@
 #!/bin/bash
-# Git post-worktree-add hook: Symlink 'mystuff' and copy '.env'
+# Git post-checkout hook, run via hook.worktree-setup in ~/.gitconfig.
+# On `git worktree add`: symlink 'mystuff' and copy '.env' from the main
+# worktree into the new one. Git has no post-worktree-add hook; a new
+# worktree's checkout is the post-checkout run whose old HEAD ($1) is all
+# zeros, with the new worktree as the current directory.
 
-new_worktree_path="$1"
+# Only new checkouts (old HEAD all zeros); skip normal branch switches.
+case "$1" in *[!0]*) exit 0 ;; esac
+
+new_worktree_path=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+# Skip the main worktree itself (e.g. a fresh `git clone`).
+[ "$(git rev-parse --path-format=absolute --git-dir)" = \
+  "$(git rev-parse --path-format=absolute --git-common-dir)" ] && exit 0
 
 # Find the main repository git common directory
-common_dir=$(git -C "$new_worktree_path" rev-parse --git-common-dir 2>/dev/null)
+common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
 # Sibling root directory
 main_repo_root=$(dirname "$common_dir")
 

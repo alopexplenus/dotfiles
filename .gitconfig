@@ -10,8 +10,15 @@
 [core]
     excludesFile = ~/.gitignore_global
     pager = delta
-    hooksPath = ~/.config/git/hooks
     editor = vim
+# global hooks as config-based hooks: they run in addition to each repo's own
+# hooks (core.hooksPath would replace those and silently disable them).
+[hook "strip-coauthor"]
+    command = ~/.config/git/hooks/commit-msg
+    event = commit-msg
+[hook "worktree-setup"]
+    command = ~/.config/git/hooks/post-checkout
+    event = post-checkout
 [interactive]
     diffFilter = delta  --syntax-theme 1337
 [delta]
