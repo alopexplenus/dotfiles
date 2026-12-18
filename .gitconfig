@@ -2,6 +2,8 @@
     # identity + signing key for human use.
     # claude sessions include ~/.gitconfig.agents instead, via GIT_CONFIG_* env
     # vars in .claude/settings.json (it can't read this .local file anyway).
+    # their gh/glab tokens (~/.config/gh-agents, ~/.config/glab-agents) are
+    # fine-grained and narrowly scoped on purpose.
     path = ~/.gitconfig.local
     # tracked settings that should apply to humans only (agents can't read it).
     path = ~/.gitconfig.human
