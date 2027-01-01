@@ -51,6 +51,51 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/nik/.local/bin/agent-status-hook prompt",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/nik/.local/bin/agent-status-hook stop",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "^(permission_prompt|idle_prompt|elicitation_dialog)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/nik/.local/bin/agent-status-hook notify",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/nik/.local/bin/agent-status-hook end",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   },
   "worktree": {

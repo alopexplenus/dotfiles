@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Claude Code hook: keep one small status file per session for the agents MCP.
+# Usage (from settings.json hooks): agent-status-hook prompt|stop|notify|end
+# Reads the hook JSON on stdin and merges it into
+#   ${AGENT_STATUS_DIR:-${XDG_STATE_HOME:-~/.local/state}/agent-status}/<session_id>.json
+# File format: see "Agent status files" in the dotfiles README.
+# Raw data only, no model calls. Never blocks or fails the agent: always exits 0
+# and prints nothing.
+
+event=${1:-}
+case $event in prompt|stop|notify|end) ;; *) exit 0 ;; esac
+command -v jq >/dev/null 2>&1 || exit 0
+
+dir=${AGENT_STATUS_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/agent-status}
+input=$(cat 2>/dev/null) || exit 0
+sid=$(jq -r '.session_id // empty' <<<"$input" 2>/dev/null) || exit 0
+[[ $sid =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*$ ]] || exit 0
+mkdir -p "$dir" 2>/dev/null || exit 0
+
+file="$dir/$sid.json"
+prev=$(jq -c 'if type == "object" then . else {} end' "$file" 2>/dev/null)
+[[ -n $prev ]] || prev='{}'
+now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+tmp=$(mktemp "$dir/.$sid.XXXXXX" 2>/dev/null) || exit 0
+if jq -c --arg ev "$event" --arg now "$now" --argjson prev "$prev" '
+  def str: if . == null then "" else tostring end;
+  . as $in
+  | $prev + {
+      v: 1,
+      session_id: $in.session_id,
+      cwd: ($in.cwd // $prev.cwd),
+      transcript_path: ($in.transcript_path // $prev.transcript_path),
+      event: $in.hook_event_name,
+      updated_at: $now
+    }
+  | if $ev == "prompt" then . + {
+        status: "working",
+        prompt: ($in.prompt | str | split("\n") | map(select(test("\\S"))) | (.[0] // "") | .[0:200]),
+        prompt_at: $now,
+        waiting: null
+      }
+    elif $ev == "stop" then . + {
+        status: "idle",
+        last_message: ($in.last_assistant_message | str | .[-500:]),
+        last_message_at: $now,
+        waiting: null
+      }
+    elif $ev == "notify" then . + {
+        status: "waiting",
+        waiting: {type: $in.notification_type, message: ($in.message | str | .[0:300])}
+      }
+    else . + {status: "ended", waiting: null}
+    end
+' <<<"$input" >"$tmp" 2>/dev/null && [[ -s $tmp ]]; then
+  mv -f "$tmp" "$file" 2>/dev/null || rm -f "$tmp"
+else
+  rm -f "$tmp"
+fi
+exit 0
